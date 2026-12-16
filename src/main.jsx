@@ -1,8 +1,8 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/big-shoulders-display'
 import '@fontsource-variable/archivo/wdth.css'
-import '@fontsource/bebas-neue/latin.css'
+import '@fontsource-variable/archivo/wdth-italic.css'
+import '@fontsource-variable/manrope'
 import './index.css'
 import App from './App.jsx'
 

@@ -24,10 +24,10 @@ const Footer = () => {
             onClick={() => pathname === '/' && window.scrollTo({ top: 0, behavior: 'smooth' })}
             className="inline-block"
           >
-            <Wordmark className="text-6xl" />
+            <Wordmark className="text-4xl md:text-5xl" />
             <span className="sr-only"> Laufenburg, Startseite</span>
           </Link>
-          <p className="mt-2 font-display text-sm font-semibold uppercase tracking-[0.3em] text-ink-subtle">Laufenburg am Rhy</p>
+          <p className="mt-3 text-sm font-semibold uppercase tracking-[0.3em] text-ink-subtle">Laufenburg am Rhy</p>
           <p className="mt-5 max-w-xs text-ink-muted">
             Rock und Pop an zwei Abenden.
             <br />

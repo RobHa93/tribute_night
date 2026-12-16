@@ -66,11 +66,11 @@ const Navbar = () => {
             showWordmark ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'
           }`}
         >
-          <Wordmark className="text-[2.25rem] lg:text-[2.625rem]" />
+          <Wordmark className="text-[1.5rem] lg:text-[1.75rem]" />
           <span className="sr-only"> Laufenburg, Startseite</span>
         </Link>
 
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {NAV_LINKS.map(({ to, label }) => (
             <li key={to}>
               <NavLink
@@ -82,7 +82,7 @@ const Navbar = () => {
             </li>
           ))}
           <li>
-            <TicketLink label="Tickets" className="px-4 py-2" />
+            <TicketLink label="Tickets" className="h-10 px-5 text-sm md:h-10 md:px-5" />
           </li>
         </ul>
 
@@ -107,7 +107,7 @@ const Navbar = () => {
               <NavLink
                 to="/"
                 end
-                className={({ isActive }) => `block py-3 font-display text-4xl font-bold uppercase ${isActive ? 'text-accent' : 'text-ink'}`}
+                className={({ isActive }) => `block py-3 font-display text-3xl font-extrabold tracking-[-0.03em] ${isActive ? 'text-accent' : 'text-ink'}`}
               >
                 Startseite
               </NavLink>
@@ -116,7 +116,7 @@ const Navbar = () => {
               <li key={to}>
                 <NavLink
                   to={to}
-                  className={({ isActive }) => `block py-3 font-display text-4xl font-bold uppercase ${isActive ? 'text-accent' : 'text-ink'}`}
+                  className={({ isActive }) => `block py-3 font-display text-3xl font-extrabold tracking-[-0.03em] ${isActive ? 'text-accent' : 'text-ink'}`}
                 >
                   {label}
                 </NavLink>
