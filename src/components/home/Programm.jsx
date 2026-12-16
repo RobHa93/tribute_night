@@ -1,41 +1,44 @@
 import { Link } from 'react-router-dom';
 import { NIGHTS, artistsOfNight } from '../../data/event';
 import TicketLink from '../TicketLink';
-import { ChevronRightIcon } from '../icons';
+import { ArrowRightIcon } from '../icons';
 
+// Ein Abend als offene Liste: Trennlinie oben statt Kasten, grosse Fotos, ruhige Zusatzinfos
 const NightPanel = ({ night }) => (
-  <article aria-labelledby={`abend-${night.id}`} className="flex flex-col rounded-xl bg-hall-surface p-6 md:p-8">
-    <header className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-hall-line pb-5">
-      <h3 id={`abend-${night.id}`} className="font-display text-3xl font-extrabold uppercase md:text-4xl">
+  <article aria-labelledby={`abend-${night.id}`} className="flex flex-col border-t border-hall-line pt-8">
+    <header>
+      <h3 id={`abend-${night.id}`} className="font-display text-3xl font-black uppercase md:text-4xl">
         {night.day} <span className="font-light text-accent tabular-nums">{night.date}</span>
       </h3>
-      <p className="meta">Apéro ab {night.apero}, Türöffnung {night.doors}, Start {night.start}</p>
+      <p className="meta mt-2">Apéro ab {night.apero}, Türöffnung {night.doors}, Start {night.start}</p>
     </header>
 
-    <ul className="flex-1 divide-y divide-hall-line">
+    <ul className="mt-8 flex-1 space-y-6">
       {artistsOfNight(night).map((artist) => (
         <li key={artist.slug}>
-          <Link to={`/kuenstler#${artist.slug}`} className="group flex items-center gap-5 py-5">
-            <img
-              src={artist.image}
-              alt=""
-              loading="lazy"
-              className="h-20 w-20 shrink-0 rounded-lg object-cover grayscale-[40%] transition-[filter] duration-300 group-hover:grayscale-0 md:h-24 md:w-24"
-              style={{ objectPosition: artist.imagePosition }}
-            />
+          <Link to={`/kuenstler#${artist.slug}`} className="group flex items-center gap-5 md:gap-6">
+            <span className="block aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-lg bg-hall-raised sm:w-36 md:w-44">
+              <img
+                src={artist.image}
+                alt=""
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-300 ease-out-expo group-hover:scale-105"
+                style={{ objectPosition: artist.imagePosition }}
+              />
+            </span>
             <span className="min-w-0 flex-1">
-              <span className="block font-display text-[clamp(2rem,6vw,3rem)] font-extrabold uppercase leading-[0.9] transition-colors group-hover:text-accent">
+              <span className="block font-display text-[clamp(1.375rem,2.4vw,2rem)] font-black uppercase leading-[0.95] tracking-[-0.03em] transition-colors duration-200 group-hover:text-accent">
                 {artist.tributeTo}
               </span>
-              <span className="mt-1.5 block text-ink-muted">Tribute-Band: {artist.name}</span>
+              <span className="mt-1.5 block text-sm text-ink-muted">Tribute-Band: {artist.name}</span>
             </span>
-            <ChevronRightIcon className="h-5 w-5 shrink-0 text-ink-subtle transition-[color,transform] duration-300 group-hover:translate-x-1 group-hover:text-accent" />
+            <ArrowRightIcon className="h-5 w-5 shrink-0 text-ink-subtle transition-[color,transform] duration-200 group-hover:translate-x-1 group-hover:text-accent" />
           </Link>
         </li>
       ))}
     </ul>
 
-    <TicketLink href={night.ticketUrl} label={`Tickets für ${night.day}`} className="mt-6 self-start" />
+    <TicketLink href={night.ticketUrl} label={`Tickets für ${night.day}`} className="mt-10 self-start" />
   </article>
 );
 
@@ -50,7 +53,7 @@ const Programm = () => (
         </p>
       </div>
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+      <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-16">
         {NIGHTS.map((night) => (
           <NightPanel key={night.id} night={night} />
         ))}

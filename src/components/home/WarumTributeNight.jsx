@@ -13,10 +13,10 @@ const WarumTributeNight = () => (
       {/* Rechte Bildkante in den Seitenhintergrund auslaufen lassen, unten für den Schriftzug abdunkeln */}
       <div className="absolute inset-0 bg-gradient-to-r from-transparent from-50% to-hall" />
       <div className="absolute inset-0 bg-gradient-to-t from-hall/90 via-hall/20 via-45% to-transparent" />
-      {/* Gleiche Bildsprache wie der Hero: grosse Zahl, darüber ein schräger Gaffa-Tape-Streifen */}
-      <p className="absolute bottom-[9%] left-[7%] font-brand uppercase leading-[0.78]">
-        <span className="block text-[clamp(13rem,17vw,19rem)] text-ink drop-shadow-[0_6px_24px_rgba(0,0,0,0.55)]">10</span>
-        <span className="relative -mt-[0.35em] ml-[0.4em] inline-block -rotate-3 bg-accent px-[0.3em] pb-[0.05em] pt-[0.15em] text-[clamp(2.25rem,3vw,3.25rem)] text-accent-ink shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+      {/* Grosse Zahl, darunter die Zeile in Amber; dieselbe ruhige Typografie wie im Hero */}
+      <p className="absolute bottom-[9%] left-[7%] font-display font-black uppercase drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]">
+        <span className="block text-[clamp(7rem,10vw,11rem)] leading-[0.82] tracking-[-0.05em] text-ink">10</span>
+        <span className="mt-3 block text-[clamp(1.375rem,2vw,2rem)] leading-none tracking-[-0.02em] text-accent">
           Jahre Tribute Night
         </span>
       </p>
