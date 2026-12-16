@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import PageHero from '../components/PageHero';
+import { ArrowRightIcon } from '../components/icons';
 import { EVENT, NIGHTS } from '../data/event';
 import { usePageTitle } from '../hooks/usePageTitle';
 import heroImage from '../assets/img/web/publikum-handy.webp';
@@ -22,9 +23,14 @@ const Kontakt = () => {
 
   return (
     <>
-      <PageHero title="Kontakt" image={heroImage} imageAlt="Besucherin filmt das Konzert mit dem Handy" imagePosition="52% 45%">
-        Fragen zu Tickets, Rollstuhlplätzen oder Sponsoring? Schreib uns oder ruf an.
-      </PageHero>
+      <PageHero
+        eyebrow="Kontakt"
+        lines={['Fragen?', 'Schreib uns.']}
+        tagline={['Tickets', 'Rollstuhlplätze', 'Sponsoring']}
+        image={heroImage}
+        imageAlt="Besucherin filmt das Konzert mit dem Handy"
+        imagePosition="52% 45%"
+      />
 
       <section className="section">
         <div className="container-content grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
@@ -66,8 +72,9 @@ const Kontakt = () => {
             </div>
           </div>
 
-          <div className="rounded-xl bg-hall-surface p-6 md:p-10">
-            <h2 className="heading-section">Schreib uns</h2>
+          <div className="panel">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Kontaktformular</p>
+            <h2 className="panel-title mt-2">Schreib uns</h2>
             <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
               {FORM_FIELDS.map(({ id, label, type, autoComplete, required }) => (
                 <div key={id}>
@@ -84,7 +91,10 @@ const Kontakt = () => {
                 <textarea id="nachricht" name="nachricht" rows="6" required className="input resize-y" />
               </div>
 
-              <button type="submit" className="btn-primary w-full">Nachricht senden</button>
+              <button type="submit" className="btn-pill-primary w-full">
+                Nachricht senden
+                <ArrowRightIcon />
+              </button>
 
               <p role="status" className="text-ink-muted">
                 {isSubmitted && (

@@ -22,9 +22,14 @@ const Sponsoren = () => {
 
   return (
     <>
-      <PageHero title="Gönner & Sponsoren" image={heroImage} imageAlt="Band unter roten Scheinwerfern" imagePosition="center 62%">
-        Partner und Unterstützer machen die Tribute Night möglich.
-      </PageHero>
+      <PageHero
+        eyebrow="Gönner & Sponsoren"
+        lines={['Ohne euch', 'keine Tribute Night.']}
+        tagline={['Gönner werden', 'Sponsoring']}
+        image={heroImage}
+        imageAlt="Band unter roten Scheinwerfern"
+        imagePosition="center 62%"
+      />
 
       <section aria-labelledby="goenner-titel" className="section">
         <div className="container-content grid gap-12 lg:grid-cols-2 lg:gap-16">
@@ -39,25 +44,27 @@ const Sponsoren = () => {
             </p>
           </div>
 
-          <div className="rounded-xl bg-hall-surface p-6 md:p-8">
-            <h3 className="heading-card">Einzahlung</h3>
-            <div className="mt-4 flex flex-wrap items-center gap-4">
-              <p className="font-display text-2xl font-bold tracking-wide tabular-nums md:text-3xl">{IBAN}</p>
-              <button type="button" onClick={copyIban} className="btn-secondary px-4 py-2">IBAN kopieren</button>
+          <div className="panel">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">Einzahlung</p>
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-4">
+              <p className="font-display text-xl font-black tracking-[-0.01em] tabular-nums sm:whitespace-nowrap md:text-2xl">{IBAN}</p>
+              <button type="button" onClick={copyIban} className="btn-pill-secondary h-10 px-5 text-sm md:h-10 md:px-5">
+                IBAN kopieren
+              </button>
             </div>
             <p role="status" className="mt-2 min-h-[1.5em] text-sm text-ink-subtle">{copyStatus}</p>
 
-            <h3 className="heading-card mt-6">So funktioniert’s</h3>
+            <h3 className="mt-8 border-t border-hall-line pt-8 font-display text-xl font-black uppercase tracking-[-0.02em]">So funktioniert’s</h3>
             <ol className="mt-4 space-y-4">
               <li className="flex gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-accent font-bold text-accent-ink">1</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent text-sm font-bold text-accent">1</span>
                 <p className="text-ink-muted">
                   Trage unter <Link to="/kontakt" className="link">Kontakt</Link> deinen Namen sowie den gespendeten
                   Betrag ein, damit wir dich auf unserer Gönnerliste aufführen können.
                 </p>
               </li>
               <li className="flex gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-accent font-bold text-accent-ink">2</span>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-accent text-sm font-bold text-accent">2</span>
                 <p className="text-ink-muted">
                   Bei Spenden ab CHF 100.00: Gib zusätzlich den gewünschten Veranstaltungstag für dein Eintrittsticket
                   an. Dieses senden wir dir kostenlos per Post zu.

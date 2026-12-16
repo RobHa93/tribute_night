@@ -2,7 +2,7 @@ import { useState } from 'react';
 import PageHero from '../components/PageHero';
 import TicketLink from '../components/TicketLink';
 import { ExternalIcon, PlayIcon } from '../components/icons';
-import { EVENT, NIGHTS, artistsOfNight } from '../data/event';
+import { ARTISTS, NIGHTS, artistsOfNight } from '../data/event';
 import { usePageTitle } from '../hooks/usePageTitle';
 import heroImage from '../assets/img/web/buehne-sw.webp';
 
@@ -52,7 +52,7 @@ const ArtistFeature = ({ artist, imageRight }) => (
     </div>
 
     <div>
-      <h3 className="font-display text-[clamp(2.75rem,7vw,4.5rem)] font-extrabold uppercase leading-[0.88]">
+      <h3 className="font-display text-[clamp(2rem,4vw,3.25rem)] font-black uppercase leading-[0.92] tracking-[-0.03em]">
         {artist.tributeTo}
       </h3>
       <p className="mt-3 text-xl font-semibold">
@@ -82,9 +82,14 @@ const Kuenstler = () => {
 
   return (
     <>
-      <PageHero title="Line-up 2027" image={heroImage} imageAlt="Band auf der Bühne der Tribute Night, Schwarzweiss" imagePosition="45% 55%">
-        Vier Tribute-Bands, zwei Abende: am {EVENT.dateLabel} in der {EVENT.venue}.
-      </PageHero>
+      <PageHero
+        eyebrow="Line-up 2027"
+        lines={['Vier Bands.', 'Zwei Abende.']}
+        tagline={ARTISTS.map((artist) => artist.tributeTo)}
+        image={heroImage}
+        imageAlt="Band auf der Bühne der Tribute Night, Schwarzweiss"
+        imagePosition="45% 55%"
+      />
 
       <nav aria-label="Abende" className="container-content flex flex-wrap gap-x-8 gap-y-2 pt-8">
         {NIGHTS.map((night) => (

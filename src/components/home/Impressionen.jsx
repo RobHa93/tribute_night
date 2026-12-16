@@ -54,7 +54,7 @@ const Impressionen = () => {
 
   return (
     <section aria-labelledby="impressionen-titel" className="section">
-      <div className="container-content flex items-end justify-between gap-6">
+      <div className="container-content flex flex-wrap items-end justify-between gap-6">
         <div>
           <h2 id="impressionen-titel" className="heading-section">Impressionen</h2>
           <p className="mt-3 text-ink-muted">So sah die Tribute Night in den letzten Jahren aus.</p>

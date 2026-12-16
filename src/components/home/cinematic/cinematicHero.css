@@ -1,0 +1,109 @@
+/* Kinematischer Hero. Alle Scroll-Bewegungen hängen an --p (0 oben, 1 = Hero weggescrollt),
+   die Stärken kommen als CSS-Variablen aus animationConfig.js. Animiert werden nur transform und opacity. */
+
+.ch-hero {
+  --p: 0;
+  --m: 1;
+}
+
+@media (max-width: 767px) {
+  .ch-hero {
+    --m: var(--mobile-intensity);
+  }
+  .ch-beams {
+    display: none;
+  }
+}
+
+.ch-stage {
+  transform: scale(calc(1 + var(--p) * var(--m) * var(--stage-zoom)));
+  transform-origin: 50% 55%;
+  will-change: transform;
+}
+
+.ch-crowd {
+  transform: translateY(calc(var(--p) * var(--m) * var(--crowd-shift)))
+    scale(calc(1 + var(--p) * var(--m) * var(--crowd-zoom)));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.ch-content {
+  transform: translateY(calc(var(--p) * var(--content-shift)));
+  opacity: calc(1 - var(--p) * 1.6);
+}
+
+.ch-blackout {
+  opacity: calc(var(--p) * var(--blackout));
+}
+
+/* Bühnenlicht atmet leicht */
+.ch-glow {
+  background: radial-gradient(ellipse 38% 32% at 50% 62%, rgb(255 160 60 / 0.35), transparent 70%);
+  mix-blend-mode: screen;
+  animation: ch-pulse var(--glow-seconds) ease-in-out infinite alternate;
+}
+
+@keyframes ch-pulse {
+  from { opacity: 0.5; }
+  to { opacity: 1; }
+}
+
+/* Lichtkegel: weicher Trichter, schwenkt langsam, wird beim Wegscrollen schwächer */
+.ch-beams {
+  opacity: calc(var(--beam-opacity) * (1 - var(--p) * 1.5));
+}
+
+/* Weichzeichner auf dem Kegel, Zuschnitt auf dem Pseudo-Element: so wird auch die Kante weich */
+.ch-beam {
+  position: absolute;
+  top: 12%;
+  left: var(--x);
+  width: min(22vw, 340px);
+  height: 90%;
+  filter: blur(22px);
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  animation: ch-sway var(--seconds) ease-in-out var(--delay) infinite alternate;
+}
+
+.ch-beam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(255 205 130 / 0.6), rgb(255 150 60 / 0.2) 40%, transparent 80%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+}
+
+@keyframes ch-sway {
+  from { transform: translateX(-50%) rotate(calc(var(--angle) - var(--swing))); }
+  to { transform: translateX(-50%) rotate(calc(var(--angle) + var(--swing))); }
+}
+
+/* Nebel: zwei Schichten, hinter und vor dem Publikum, treiben gegenläufig */
+.ch-fog {
+  position: absolute;
+  inset: auto -25% 10% -25%;
+  height: 55%;
+  background:
+    radial-gradient(ellipse 22% 50% at 22% 60%, rgb(255 175 105 / 0.35), transparent 70%),
+    radial-gradient(ellipse 28% 45% at 52% 55%, rgb(255 145 70 / 0.3), transparent 70%),
+    radial-gradient(ellipse 22% 50% at 80% 62%, rgb(255 175 105 / 0.3), transparent 70%);
+  filter: blur(30px);
+  mix-blend-mode: screen;
+  opacity: var(--fog-opacity);
+  animation: ch-drift var(--fog-seconds) ease-in-out infinite alternate;
+}
+
+.ch-fog--front {
+  bottom: -12%;
+  height: 40%;
+  opacity: calc(var(--fog-opacity) * 0.45);
+  animation-duration: calc(var(--fog-seconds) * 1.4);
+  animation-direction: alternate-reverse;
+}
+
+@keyframes ch-drift {
+  from { transform: translateX(-6%); }
+  to { transform: translateX(6%); }
+}

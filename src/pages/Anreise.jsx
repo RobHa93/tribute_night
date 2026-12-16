@@ -1,5 +1,5 @@
 import PageHero from '../components/PageHero';
-import { ExternalIcon } from '../components/icons';
+import { ArrowUpRightIcon } from '../components/icons';
 import { EVENT } from '../data/event';
 import { usePageTitle } from '../hooks/usePageTitle';
 import heroImage from '../assets/img/web/buehne-pink.webp';
@@ -30,15 +30,24 @@ const ACCOMMODATIONS = [
   },
 ];
 
+// Offene Liste wie im Programm der Startseite: feine Linien statt Kästen
 const PlaceList = ({ places }) => (
-  <ul className="mt-6 space-y-4">
+  <ul className="mt-6 border-t border-hall-line">
     {places.map(({ name, detail }) => (
-      <li key={name} className="border-l-2 border-hall-line pl-4">
-        <p className="font-semibold">{name}</p>
-        <p className="text-ink-muted">{detail}</p>
+      <li key={name} className="flex flex-col gap-1 border-b border-hall-line py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+        <span className="font-semibold">{name}</span>
+        <span className="text-sm text-ink-muted sm:text-right">{detail}</span>
       </li>
     ))}
   </ul>
+);
+
+// Titel eines Blocks: kleine Zeile in Amber (optional), darunter der Titel in Archivo
+const BlockTitle = ({ label, children }) => (
+  <header>
+    {label && <p className="text-xs font-bold uppercase tracking-[0.25em] text-accent">{label}</p>}
+    <h2 className="mt-2 font-display text-2xl font-black uppercase tracking-[-0.03em] md:text-3xl">{children}</h2>
+  </header>
 );
 
 const Anreise = () => {
@@ -46,55 +55,57 @@ const Anreise = () => {
 
   return (
     <>
-      <PageHero title="Anreise" image={heroImage} imageAlt="Blick von hinten durch die Stadthalle Laufenburg auf die beleuchtete Bühne" imagePosition="center 45%">
-        Die Tribute Night findet in der {EVENT.venue} statt. Parkplätze sind knapp, darum empfehlen wir die Anreise
-        mit dem öffentlichen Verkehr.
-      </PageHero>
+      <PageHero
+        eyebrow="Anreise"
+        lines={['So kommst du', 'zur Stadthalle.']}
+        tagline={['Zug', 'Bus', 'Auto', 'Übernachten']}
+        image={heroImage}
+        imageAlt="Blick von hinten durch die Stadthalle Laufenburg auf die beleuchtete Bühne"
+        imagePosition="center 45%"
+      />
 
       <section className="section">
-        <div className="container-content grid gap-6 lg:grid-cols-2">
-          <article className="rounded-xl bg-hall-surface p-6 md:p-8">
-            <p className="inline-block rounded bg-accent px-2 py-0.5 text-sm font-bold text-accent-ink">Empfohlen</p>
-            <h2 className="heading-card mt-4">Öffentlicher Verkehr</h2>
+        <div className="container-content grid gap-14 lg:grid-cols-2 lg:gap-16">
+          <article className="flex flex-col">
+            <BlockTitle label="Empfohlen">Öffentlicher Verkehr</BlockTitle>
             <PlaceList places={PUBLIC_TRANSPORT} />
-            <a href="https://www.sbb.ch" target="_blank" rel="noopener noreferrer" className="link mt-8">
-              Verbindung im SBB-Fahrplan suchen
-              <ExternalIcon className="h-4 w-4" />
+            <a href="https://www.sbb.ch" target="_blank" rel="noopener noreferrer" className="btn-pill-secondary mt-8 self-start">
+              Verbindung suchen
+              <ArrowUpRightIcon />
+              <span className="sr-only"> im SBB-Fahrplan (neues Fenster)</span>
             </a>
           </article>
 
-          <article className="rounded-xl bg-hall-surface p-6 md:p-8">
-            <h2 className="heading-card">Mit dem Auto</h2>
-            <p className="mt-4 text-ink-muted">Die Parkmöglichkeiten in Laufenburg sind beschränkt.</p>
+          <article>
+            <BlockTitle label="Parkplätze beschränkt">Mit dem Auto</BlockTitle>
             <PlaceList places={PARKING} />
           </article>
         </div>
 
-        <div className="container-content mt-6">
-          <div className="overflow-hidden rounded-xl bg-hall-surface">
-            <div className="flex flex-wrap items-end justify-between gap-4 p-6 md:p-8">
-              <div>
-                <h2 className="heading-card">Standort</h2>
-                <p className="mt-2 text-ink-muted">
-                  {EVENT.venue}, {EVENT.postalTown}
-                </p>
-              </div>
-              <a href={EVENT.routeUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-                Route planen
-                <ExternalIcon className="h-4 w-4" />
-              </a>
+        <div className="container-content mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-6 border-t border-hall-line pt-8">
+            <div>
+              <BlockTitle>Standort</BlockTitle>
+              <p className="mt-2 text-ink-muted">
+                {EVENT.venue}, {EVENT.postalTown}
+              </p>
             </div>
+            <a href={EVENT.routeUrl} target="_blank" rel="noopener noreferrer" className="btn-pill-secondary">
+              Route planen
+              <ArrowUpRightIcon />
+              <span className="sr-only"> (Google Maps, neues Fenster)</span>
+            </a>
+          </div>
 
-            <div className="aspect-[4/3] bg-hall-raised md:aspect-[16/7]">
-              <iframe
-                src={MAP_EMBED_URL}
-                className="block h-full w-full border-0"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={`Karte: ${EVENT.venue}`}
-              />
-            </div>
+          <div className="mt-8 aspect-[4/3] overflow-hidden rounded-xl bg-hall-raised md:aspect-[16/7]">
+            <iframe
+              src={MAP_EMBED_URL}
+              className="block h-full w-full border-0"
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title={`Karte: ${EVENT.venue}`}
+            />
           </div>
         </div>
       </section>
@@ -106,15 +117,15 @@ const Anreise = () => {
             Du kommst an beiden Abenden? Viele Besucher mit Kombiticket haben nach Übernachtungsmöglichkeiten gefragt.
             Hier einige Vorschläge in der Nähe der Stadthalle.
           </p>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {ACCOMMODATIONS.map(({ name, place, way, url }) => (
-              <li key={name} className="flex flex-col rounded-xl bg-hall p-6">
-                <h3 className="heading-card">{name}</h3>
-                <p className="mt-2 text-ink-muted">{place}</p>
-                <p className="mt-4 flex-1 font-semibold">{way}</p>
-                <a href={url} target="_blank" rel="noopener noreferrer" className="link mt-6">
+              <li key={name} className="flex flex-col border-t border-hall-line pt-6">
+                <h3 className="font-display text-xl font-black uppercase leading-tight tracking-[-0.02em]">{name}</h3>
+                <p className="mt-2 text-sm text-ink-muted">{place}</p>
+                <p className="mt-5 flex-1 font-semibold">{way}</p>
+                <a href={url} target="_blank" rel="noopener noreferrer" className="link group mt-6 self-start">
                   Zur Website
-                  <ExternalIcon className="h-4 w-4" />
+                  <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   <span className="sr-only"> von {name} (neues Fenster)</span>
                 </a>
               </li>

@@ -1,4 +1,6 @@
 import Hero from '../components/home/Hero';
+import CinematicHero from '../components/home/cinematic/CinematicHero';
+import { ENABLE_CINEMATIC_HERO } from '../components/home/cinematic/animationConfig';
 import Programm from '../components/home/Programm';
 import WarumTributeNight from '../components/home/WarumTributeNight';
 import GutZuWissen from '../components/home/GutZuWissen';
@@ -10,7 +12,7 @@ const Home = () => {
 
   return (
     <>
-      <Hero />
+      {ENABLE_CINEMATIC_HERO ? <CinematicHero /> : <Hero />}
       <Programm />
       <WarumTributeNight />
       <GutZuWissen />

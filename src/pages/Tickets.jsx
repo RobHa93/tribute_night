@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ExternalIcon, TicketIcon } from '../components/icons';
+import { ArrowUpRightIcon, ExternalIcon } from '../components/icons';
 import { EVENT, NIGHTS, TICKETS } from '../data/event';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -39,7 +39,7 @@ const TicketOption = ({ option }) => {
           <p className="text-sm text-ink-muted">Auf Eventfrog bei Freitag oder Samstag die Option «beide Abende» wählen.</p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {NIGHTS.map((night) => (
-              <a key={night.id} href={night.ticketUrl} target="_blank" rel="noopener noreferrer" className="btn-primary px-3">
+              <a key={night.id} href={night.ticketUrl} target="_blank" rel="noopener noreferrer" className="btn-pill-primary px-4 md:px-4">
                 Über {night.day}
                 <span className="sr-only"> Kombiticket buchen (Eventfrog, neues Fenster)</span>
               </a>
@@ -47,9 +47,9 @@ const TicketOption = ({ option }) => {
           </div>
         </div>
       ) : (
-        <a href={option.url} target="_blank" rel="noopener noreferrer" className="btn-primary mt-8">
-          <TicketIcon />
+        <a href={option.url} target="_blank" rel="noopener noreferrer" className="btn-pill-primary mt-8">
           {option.title} buchen
+          <ArrowUpRightIcon />
           <span className="sr-only"> (Eventfrog, neues Fenster)</span>
         </a>
       )}

@@ -16,7 +16,7 @@
   }
 
   h1, h2, h3, h4 {
-    @apply font-display;
+    @apply font-display tracking-[-0.02em];
     text-wrap: balance;
   }
 
@@ -55,24 +55,34 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
+  /* Kopfbereiche (Startseite und Unterseiten): breiter als der Inhalt, Text näher am linken Rand */
+  .container-hero {
+    @apply mx-auto w-full max-w-[1760px] px-4 sm:px-8 lg:px-20;
+  }
+
   .container-content {
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
 
   .section {
-    @apply py-20 md:py-28;
+    @apply py-24 md:py-32 lg:py-36;
+  }
+
+  /* Direkt unter dem Kopfbild einer Unterseite: weniger Abstand oben, damit der Inhalt früher beginnt */
+  .page-hero + .section {
+    @apply pt-14 md:pt-20 lg:pt-24;
   }
 
   .heading-page {
-    @apply font-display text-[clamp(2.75rem,8vw,5rem)] font-black uppercase leading-[0.9] tracking-wide;
+    @apply font-display text-[clamp(2.5rem,7vw,4.5rem)] font-black uppercase leading-[0.92] tracking-[-0.03em];
   }
 
   .heading-section {
-    @apply font-display text-[clamp(2.5rem,5.5vw,4rem)] font-black uppercase leading-[0.95] tracking-wide;
+    @apply font-display text-[clamp(2.125rem,4.5vw,3.25rem)] font-black uppercase leading-[0.95] tracking-[-0.03em];
   }
 
   .heading-card {
-    @apply font-display text-2xl font-bold uppercase leading-tight md:text-[1.75rem];
+    @apply font-display text-xl font-extrabold uppercase leading-tight tracking-[-0.01em] md:text-[1.375rem];
   }
 
   .meta {
@@ -80,8 +90,7 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded px-6 py-3 text-[0.9375rem] font-bold uppercase tracking-wide transition-[background-color,border-color,color,transform] duration-200 ease-out-expo active:scale-[0.96];
-    font-stretch: 85%;
+    @apply inline-flex items-center justify-center gap-2 rounded px-6 py-3 text-[0.9375rem] font-semibold transition-[background-color,border-color,color,transform] duration-200 ease-out-expo active:scale-[0.96];
   }
 
   .btn-primary {
@@ -92,13 +101,37 @@
     @apply btn border border-ink/40 text-ink hover:border-ink hover:bg-ink/5;
   }
 
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: max(1.5px, 0.022em) theme('colors.accent.DEFAULT');
+  }
+
+  /* Pillen-Buttons nur für die Hauptaktionen: Tickets, Line-up im Hero */
+  .btn-pill {
+    @apply inline-flex h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-6 text-[0.9375rem] font-semibold transition-[background-color,border-color,color,transform] duration-200 ease-out-expo active:scale-[0.97] md:h-[3.25rem] md:px-7;
+  }
+  .btn-pill svg {
+    @apply h-4 w-4 transition-transform duration-200 ease-out-expo;
+  }
+  .btn-pill-primary {
+    @apply btn-pill bg-accent text-accent-ink hover:bg-accent-hover;
+  }
+  .btn-pill-primary:hover svg {
+    @apply -translate-y-0.5 translate-x-0.5;
+  }
+  .btn-pill-secondary {
+    @apply btn-pill border border-ink/35 text-ink hover:border-ink/70 hover:bg-ink/5;
+  }
+  .btn-pill-secondary:hover svg {
+    @apply translate-x-1;
+  }
+
   .link {
     @apply inline-flex items-center gap-1.5 font-semibold text-accent underline-offset-4 transition-colors hover:text-accent-hover hover:underline;
   }
 
   .nav-link {
-    @apply relative text-[0.9375rem] font-semibold uppercase tracking-wide transition-colors;
-    font-stretch: 90%;
+    @apply relative text-[0.9375rem] font-semibold transition-colors;
   }
   .nav-link::after {
     @apply absolute -bottom-1.5 left-0 h-0.5 w-full origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out-expo;
@@ -109,12 +142,21 @@
     @apply scale-x-100;
   }
 
+  /* Leichter Rahmen für zusammengehörige Bedienelemente (Formular, IBAN): erkennbar als Einheit, aber nicht schwer */
+  .panel {
+    @apply rounded-2xl border border-hall-line bg-hall-surface/40 p-6 md:p-10;
+  }
+
+  .panel-title {
+    @apply font-display text-2xl font-black uppercase tracking-[-0.03em] md:text-3xl;
+  }
+
   .label {
     @apply mb-2 block text-sm font-semibold text-ink;
   }
 
   .input {
-    @apply w-full rounded border border-hall-edge bg-hall-raised px-4 py-3 text-base text-ink transition-colors placeholder:text-ink-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
+    @apply w-full rounded-lg border border-hall-edge bg-hall px-4 py-3 text-base text-ink transition-colors placeholder:text-ink-subtle focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent;
   }
 }
 

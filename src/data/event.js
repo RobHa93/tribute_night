@@ -17,6 +17,8 @@ import lichtpult from '../assets/img/web/lichtpult.webp';
 export const EVENT = {
   name: 'Tribute Night Laufenburg',
   dateLabel: '03.–04. September 2027',
+  // Türöffnung am Freitag; Ziel des Countdowns im Hero (gleich wie doorTime in index.html)
+  startsAt: '2027-09-03T19:30:00+02:00',
   venue: 'Stadthalle Laufenburg',
   postalTown: '5080 Laufenburg',
   organizer: 'Keropower',

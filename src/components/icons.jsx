@@ -46,3 +46,15 @@ export const ChevronDownIcon = (props) => (
     <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
   </Icon>
 );
+
+export const ArrowUpRightIcon = (props) => (
+  <Icon strokeWidth={2} {...props}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 19.5l15-15m0 0H8.25m11.25 0v11.25" />
+  </Icon>
+);
+
+export const ArrowRightIcon = (props) => (
+  <Icon strokeWidth={2} {...props}>
+    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+  </Icon>
+);
