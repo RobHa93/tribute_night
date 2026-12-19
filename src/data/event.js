@@ -1,4 +1,5 @@
 // Einzige Quelle für Eventdaten: Startseite, Line-up, Kontakt und Footer lesen von hier.
+import sponsorsData from './sponsors.json';
 import recklessRosesImg from '../assets/img/web/band-reckless-roses.webp';
 import liveWireImg from '../assets/img/web/band-live-wire.webp';
 import abbornImg from '../assets/img/web/band-abborn.webp';
@@ -135,8 +136,25 @@ export const SOCIAL_LINKS = [
   { label: 'Instagram', url: 'https://www.instagram.com/tributenightamrhy/' },
 ];
 
-// Einträge: { name, logo, url } – solange leer, zeigt die Seite Gönner & Sponsoren einen Hinweis
-export const SPONSORS = [];
+// Sponsoren werden in sponsors.json gepflegt: { id, name, ort, kategorie, logo, beschreibung, url }
+// kategorie: "sponsor" | "licht-ton" | "medien"; url: null, wenn der Sponsor nicht verlinkt werden soll.
+// logo: Dateiname in src/assets/img/sponsoren/. Vite hängt einen Hash an, so lädt der Browser geänderte Logos neu.
+const sponsorLogos = import.meta.glob('../assets/img/sponsoren/*.{jpg,png,webp,svg}', {
+  eager: true,
+  import: 'default',
+});
+
+export const SPONSORS = sponsorsData.map((sponsor) => {
+  const logo = sponsorLogos[`../assets/img/sponsoren/${sponsor.logo}`];
+  if (!logo && import.meta.env.DEV) console.warn(`Sponsor-Logo nicht gefunden: ${sponsor.logo}`);
+  return { ...sponsor, logo };
+});
+
+export const SPONSOR_GROUPS = [
+  { kategorie: 'sponsor', title: 'Sponsoren & Partner' },
+  { kategorie: 'licht-ton', title: 'Partner für Licht und Beschallung' },
+  { kategorie: 'medien', title: 'Medienpartner' },
+];
 
 // width/height verhindern Layout-Sprünge, solange die Bilder lazy nachladen
 export const IMPRESSIONS = [

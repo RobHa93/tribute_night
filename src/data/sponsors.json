@@ -1,0 +1,209 @@
+[
+  {
+    "id": "dinkel-sippl",
+    "name": "Dinkel + Sippl electro ag",
+    "ort": "Eiken",
+    "kategorie": "sponsor",
+    "logo": "dinkel-sippl.jpg",
+    "beschreibung": "Seit über 25 Jahren Elektroinstallationen aus einer Hand, von der Planung bis zur Ausführung. Partner im Handwerkernetzwerk m3 raumsanierung.",
+    "url": "https://www.dinkel-sippl.ch/"
+  },
+  {
+    "id": "roth-gerueste",
+    "name": "Roth Gerüste AG",
+    "ort": "Pratteln",
+    "kategorie": "sponsor",
+    "logo": "roth-gerueste.jpg",
+    "beschreibung": "Zertifizierte Gerüstplanung und Gerüstbau in der ganzen Schweiz, vom Wohnhaus bis zur Event-Tribüne.",
+    "url": "http://www.rothgerueste.ch/de/standorte/basel"
+  },
+  {
+    "id": "schnetzler-metallbau",
+    "name": "Schnetzler Metallbau",
+    "ort": "Laufenburg",
+    "kategorie": "sponsor",
+    "logo": "schnetzler-metallbau.jpg",
+    "beschreibung": "Rund 90 Jahre Erfahrung im Metallbau: Beratung, Fertigung und Service aus Laufenburg.",
+    "url": null
+  },
+  {
+    "id": "langenfeld-garage",
+    "name": "Langenfeld Garage AG",
+    "ort": "Oeschgen",
+    "kategorie": "sponsor",
+    "logo": "langenfeld-garage.jpg",
+    "beschreibung": "Offizielle Renault- und Dacia-Vertretung im Fricktal mit Werkstatt, Waschanlage sowie Bus- und Transporter-Vermietung.",
+    "url": "http://www.langenfeld.ch/"
+  },
+  {
+    "id": "jost-elektro",
+    "name": "Jost Elektro AG",
+    "ort": "Frick",
+    "kategorie": "sponsor",
+    "logo": "jost-elektro.png",
+    "beschreibung": "Elektroinstallationen von der kleinen Reparatur bis zur Industrieanlage. Die Filiale Frick besteht seit 1975 und zählt rund 15 Mitarbeitende.",
+    "url": "https://www.jostelektro.ch/standorte/frick"
+  },
+  {
+    "id": "garage-mueller",
+    "name": "Garage Müller AG",
+    "ort": "Herznach",
+    "kategorie": "sponsor",
+    "logo": "garage-mueller.png",
+    "beschreibung": "Offizielle Ford-Vertretung im Fricktal mit Werkstatt für alle Marken und Waschanlage.",
+    "url": null
+  },
+  {
+    "id": "landi-frila",
+    "name": "Landi Frila",
+    "ort": "Eiken",
+    "kategorie": "sponsor",
+    "logo": "landi-frila.png",
+    "beschreibung": "Der Laden fürs Dorf: Haus und Garten, Landwirtschaft, Getränke und Lebensmittel zu tiefen Preisen.",
+    "url": "https://www.landi.ch/places/de/landi-eiken"
+  },
+  {
+    "id": "carrosserie-kurz",
+    "name": "Carrosserie Kurz AG",
+    "ort": "Sissach",
+    "kategorie": "sponsor",
+    "logo": "carrosserie-kurz.jpg",
+    "beschreibung": "Carrosseriereparaturen und Fahrzeuglackierungen seit 1968, mit fünf Mitarbeitenden und zwei Lernenden.",
+    "url": "https://www.carrosseriekurz.ch/"
+  },
+  {
+    "id": "siegrist-elektro",
+    "name": "Siegrist Elektro",
+    "ort": "Kaisten",
+    "kategorie": "sponsor",
+    "logo": "siegrist-elektro.jpg",
+    "beschreibung": "Elektroinstallationen für öffentliche Bauten, Industrie und Wohnungsbau. Spezialisiert auf Installationen im Modulbau.",
+    "url": "https://www.siegrist-elektro.ch/de/"
+  },
+  {
+    "id": "volenergy",
+    "name": "Volenergy",
+    "ort": "Suhr",
+    "kategorie": "sponsor",
+    "logo": "volenergy.png",
+    "beschreibung": "Treibstoffe und Heizöl mit einem grossen Tankstellennetz, dazu Lösungen für erneuerbare Energien.",
+    "url": "http://moveri.ch/"
+  },
+  {
+    "id": "naef-kanalreinigung",
+    "name": "Kanalreinigung Näf GmbH",
+    "ort": "Frick",
+    "kategorie": "sponsor",
+    "logo": "naef-kanalreinigung.jpg",
+    "beschreibung": "Kanal- und Leitungsreinigung im oberen Fricktal, rund um die Uhr erreichbar.",
+    "url": "http://www.naef-kanal.ch/kanalreinigung/"
+  },
+  {
+    "id": "gewerbe-frick-laufenburg",
+    "name": "Gewerbe Region Frick Laufenburg",
+    "ort": "Frick",
+    "kategorie": "sponsor",
+    "logo": "gewerbe-frick-laufenburg.jpg",
+    "beschreibung": "Der regionale Gewerbeverband setzt sich für Handel, Handwerk und Dienstleistungen in der Region Frick-Laufenburg ein.",
+    "url": "http://www.geref.ch/grf/index.php"
+  },
+  {
+    "id": "lackiercenter-fricktal",
+    "name": "Lackiercenter Fricktal",
+    "ort": "Sisseln",
+    "kategorie": "sponsor",
+    "logo": "lackiercenter-fricktal.jpg",
+    "beschreibung": "Lackier- und Ausbeularbeiten, Smart Repair, Abwicklung von Versicherungsschäden und Ersatzfahrzeuge.",
+    "url": null
+  },
+  {
+    "id": "kkw-leibstadt",
+    "name": "Kernkraftwerk Leibstadt",
+    "ort": "Leibstadt",
+    "kategorie": "sponsor",
+    "logo": "kkw-leibstadt.jpg",
+    "beschreibung": "Das Kernkraftwerk Leibstadt produziert Strom für die Schweiz und engagiert sich in der Region.",
+    "url": "https://www.kkl.ch/home.html"
+  },
+  {
+    "id": "vinzenz-herzog",
+    "name": "Vinzenz Herzog AG",
+    "ort": "Frick",
+    "kategorie": "sponsor",
+    "logo": "vinzenz-herzog.jpg",
+    "beschreibung": "Familienbetrieb für Ofenbau, Kamine und Plattenarbeiten mit rund 20 Mitarbeitenden.",
+    "url": "https://vinzenz-herzog.ch/"
+  },
+  {
+    "id": "sascha-hohler",
+    "name": "Sascha Hohler GmbH",
+    "ort": null,
+    "kategorie": "sponsor",
+    "logo": "sascha-hohler.jpg",
+    "beschreibung": "Rückbau, Gartenbau, Aushub, Tiefbau und Muldentransporte.",
+    "url": "https://www.facebook.com/pg/Sascha-Hohler-GmbH-808965699152280/services/"
+  },
+  {
+    "id": "carrosserie-wenger",
+    "name": "Wenger Carrosserie & Fahrzeugbau",
+    "ort": "Basel",
+    "kategorie": "sponsor",
+    "logo": "carrosserie-wenger.png",
+    "beschreibung": "VSCI-Eurogarant-zertifizierter Betrieb für Carrosseriereparaturen, Lackierungen und Fahrzeugausbauten.",
+    "url": "http://carrosserie-wenger.ch/"
+  },
+  {
+    "id": "basler-lukas-naef",
+    "name": "Basler Versicherung, Lukas Näf",
+    "ort": "Frick",
+    "kategorie": "sponsor",
+    "logo": "basler-lukas-naef.png",
+    "beschreibung": "Agentur Frick der Generalagentur Baden, zuständig von Baden bis Rheinfelden, mit rund 40 Mitarbeitenden in drei Agenturen.",
+    "url": "https://www.baloise.ch/de/privatkunden/kontakt-services/berater-standorte/aargau/agentur-frick/lukas-naef.html"
+  },
+  {
+    "id": "metzgerei-bernet",
+    "name": "Metzgerei Bernet AG",
+    "ort": null,
+    "kategorie": "sponsor",
+    "logo": "metzgerei-bernet.png",
+    "beschreibung": "Familienmetzgerei seit über 40 Jahren mit mehr als 25 Mitarbeitenden. Beliefert Gastronomiebetriebe und bildet Lernende aus.",
+    "url": "http://www.bernet-metzgerei.ch/"
+  },
+  {
+    "id": "axa",
+    "name": "AXA",
+    "ort": null,
+    "kategorie": "sponsor",
+    "logo": "axa.jpg",
+    "beschreibung": "Versicherungsgesellschaft mit rund zwei Millionen Kundinnen und Kunden und etwa 340 Geschäftsstellen in der Schweiz.",
+    "url": null
+  },
+  {
+    "id": "baeckerei-maier",
+    "name": "Bäckerei Maier",
+    "ort": "Laufenburg",
+    "kategorie": "sponsor",
+    "logo": "baeckerei-maier.jpg",
+    "beschreibung": "Familienbäckerei seit 1898, bekannt für ihre Brezeln. Mit mobiler Bäckerei und eigener Produktionshalle seit 2009.",
+    "url": null
+  },
+  {
+    "id": "daytona-event",
+    "name": "Daytona Event GmbH",
+    "ort": null,
+    "kategorie": "licht-ton",
+    "logo": "daytona.png",
+    "beschreibung": "Veranstaltungstechnik: Licht und Beschallung für die Tribute Night.",
+    "url": "http://www.daytona-event.ch/"
+  },
+  {
+    "id": "nfz",
+    "name": "Neue Fricktaler Zeitung",
+    "ort": null,
+    "kategorie": "medien",
+    "logo": "nfz.jpg",
+    "beschreibung": "Die Regionalzeitung des Fricktals erscheint dreimal pro Woche. Inserate über die Fricktaler Medien AG.",
+    "url": "http://www.nfz.ch/"
+  }
+]

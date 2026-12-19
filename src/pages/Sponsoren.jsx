@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
-import { SPONSORS } from '../data/event';
+import SponsorCard from '../components/SponsorCard';
+import { SPONSORS, SPONSOR_GROUPS } from '../data/event';
 import { usePageTitle } from '../hooks/usePageTitle';
 import heroImage from '../assets/img/web/buehne-rot.webp';
 
@@ -77,23 +78,27 @@ const Sponsoren = () => {
       </section>
 
       <section aria-labelledby="sponsoren-titel" className="section bg-hall-surface">
-        <div className="container-content">
+        <div className="container-content max-w-[88rem]">
           <h2 id="sponsoren-titel" className="heading-section">Unsere Sponsoren</h2>
           {SPONSORS.length > 0 ? (
-            <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-              {SPONSORS.map(({ name, logo, url }) => (
-                <li key={name}>
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex aspect-[3/2] items-center justify-center rounded-xl bg-hall-raised p-6"
-                  >
-                    <img src={logo} alt={name} loading="lazy" className="max-h-full max-w-full object-contain" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-12 space-y-16">
+              {SPONSOR_GROUPS.map(({ kategorie, title }) => {
+                const items = SPONSORS.filter((sponsor) => sponsor.kategorie === kategorie);
+                if (items.length === 0) return null;
+                return (
+                  <div key={kategorie}>
+                    <h3 className="font-display text-xl font-black uppercase tracking-[-0.02em]">{title}</h3>
+                    <ul className="mt-6 grid auto-rows-fr grid-cols-1 gap-5 min-[480px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+                      {items.map((sponsor) => (
+                        <li key={sponsor.id}>
+                          <SponsorCard {...sponsor} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
           ) : (
             <p className="mt-5 max-w-2xl text-lg text-ink-muted">
               Unsere Sponsoren stellen wir hier bald vor. Interesse an einem Sponsoring?{' '}
